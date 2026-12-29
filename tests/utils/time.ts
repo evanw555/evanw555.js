@@ -62,6 +62,18 @@ describe('Time Utility tests', () => {
         expect(getPreciseDurationString(604800000)).equals('1w');
         expect(getPreciseDurationString(6048000000)).equals('10w');
         expect(getPreciseDurationString(31449600000)).equals('52w');
+
+        // Test verbose duration strings
+        expect(getPreciseDurationString(0, { verbose: true })).equals('0 seconds');
+        expect(getPreciseDurationString(1000, { verbose: true })).equals('1 second');
+        expect(getPreciseDurationString(49123, { verbose: true })).equals('49 seconds');
+        expect(getPreciseDurationString(61111, { verbose: true })).equals('1 minute and 1 second');
+        expect(getPreciseDurationString(2342345, { verbose: true })).equals('39 minutes and 2 seconds');
+        expect(getPreciseDurationString(3661000, { verbose: true })).equals('1 hour, 1 minute, and 1 second');
+        expect(getPreciseDurationString(234092349, { verbose: true })).equals('2 days, 17 hours, 1 minute, and 32 seconds');
+        expect(getPreciseDurationString(604799999, { verbose: true })).equals('6 days, 23 hours, 59 minutes, and 59 seconds');
+        expect(getPreciseDurationString(31449600000, { verbose: true })).equals('52 weeks');
+        expect(getPreciseDurationString(31449601000, { verbose: true })).equals('52 weeks and 1 second');
     });
 
     it('can determine the time between two dates', () => {

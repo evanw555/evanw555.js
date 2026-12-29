@@ -1,5 +1,6 @@
-import { getNumberBetween } from "./misc";
+import { getNumberBetween, naturalJoin } from "./misc";
 import { randInt } from "./random";
+import { s } from "./text";
 
 export function sleep(milliseconds: number): Promise<void> {
     return new Promise(r => setTimeout(r, milliseconds));
@@ -302,39 +303,45 @@ export function getDurationString(milliseconds: number) {
  * @param milliseconds the duration in milliseconds
  * @returns a string representing the precise time in a succint format (without ms)
  */
-export function getPreciseDurationString(milliseconds: number): string {
+export function getPreciseDurationString(milliseconds: number, options?: { verbose?: boolean }): string {
+    const VERBOSE = options?.verbose ?? false;
+
     if (milliseconds < 1000) {
-        return '0s';
+        return VERBOSE ? '0 seconds' : '0s';
     }
 
-    let result = '';
+    const result: string[] = [];
 
     const seconds = Math.floor(milliseconds / 1000);
-    if (seconds % 60 !== 0) {
-        result = `${seconds % 60}s`;
+    const modSeconds = seconds % 60;
+    if (modSeconds !== 0) {
+        result.unshift(`${modSeconds}${VERBOSE ? ` second${s(modSeconds)}` : 's'}`);
     }
 
     const minutes = Math.floor(seconds / 60);
-    if (minutes % 60 !== 0) {
-        result = `${minutes % 60}m${result}`;
+    const modMinutes = minutes % 60;
+    if (modMinutes !== 0) {
+        result.unshift(`${modMinutes}${VERBOSE ? ` minute${s(modMinutes)}` : 'm'}`);
     }
 
     const hours = Math.floor(minutes / 60);
-    if (hours % 24 !== 0) {
-        result = `${hours % 24}h${result}`;
+    const modHours = hours % 24;
+    if (modHours !== 0) {
+        result.unshift(`${modHours}${VERBOSE ? ` hour${s(modHours)}` : 'h'}`);
     }
 
     const days = Math.floor(hours / 24);
-    if (days % 7 !== 0) {
-        result = `${days % 7}d${result}`;
+    const modDays = days % 7;
+    if (modDays !== 0) {
+        result.unshift(`${modDays}${VERBOSE ? ` day${s(modDays)}` : 'd'}`);
     }
 
     const weeks = Math.floor(days / 7);
     if (weeks !== 0) {
-        result = `${weeks}w${result}`;
+        result.unshift(`${weeks}${VERBOSE ? ` week${s(weeks)}` : 'w'}`);
     }
 
-    return result;
+    return VERBOSE ? naturalJoin(result) : result.join('');
 }
 
 /**

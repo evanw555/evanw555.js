@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getRelativeDateTimeString = exports.getPreciseDurationString = exports.getDurationString = exports.getMonthName = exports.getDayOfWeekName = exports.toTimeString = exports.getClockTime = exports.getRandomDateBetween = exports.getDateBetween = exports.getNumberOfDaysUntil = exports.getNumberOfDaysSince = exports.getNumberOfDaysBetween = exports.getTimeUntil = exports.getTimeSince = exports.getTimeBetween = exports.isFuture = exports.isPast = exports.isDayAfterTomorrow = exports.isTomorrow = exports.isToday = exports.isSameDay = exports.isSameDayOfYear = exports.getTomorrow = exports.toCalendarDate = exports.toDateString = exports.getTodayDateString = exports.sleep = void 0;
 const misc_1 = require("./misc");
 const random_1 = require("./random");
+const text_1 = require("./text");
 function sleep(milliseconds) {
     return new Promise(r => setTimeout(r, milliseconds));
 }
@@ -304,32 +305,38 @@ exports.getDurationString = getDurationString;
  * @param milliseconds the duration in milliseconds
  * @returns a string representing the precise time in a succint format (without ms)
  */
-function getPreciseDurationString(milliseconds) {
+function getPreciseDurationString(milliseconds, options) {
+    var _a;
+    const VERBOSE = (_a = options === null || options === void 0 ? void 0 : options.verbose) !== null && _a !== void 0 ? _a : false;
     if (milliseconds < 1000) {
-        return '0s';
+        return VERBOSE ? '0 seconds' : '0s';
     }
-    let result = '';
+    const result = [];
     const seconds = Math.floor(milliseconds / 1000);
-    if (seconds % 60 !== 0) {
-        result = `${seconds % 60}s`;
+    const modSeconds = seconds % 60;
+    if (modSeconds !== 0) {
+        result.unshift(`${modSeconds}${VERBOSE ? ` second${(0, text_1.s)(modSeconds)}` : 's'}`);
     }
     const minutes = Math.floor(seconds / 60);
-    if (minutes % 60 !== 0) {
-        result = `${minutes % 60}m${result}`;
+    const modMinutes = minutes % 60;
+    if (modMinutes !== 0) {
+        result.unshift(`${modMinutes}${VERBOSE ? ` minute${(0, text_1.s)(modMinutes)}` : 'm'}`);
     }
     const hours = Math.floor(minutes / 60);
-    if (hours % 24 !== 0) {
-        result = `${hours % 24}h${result}`;
+    const modHours = hours % 24;
+    if (modHours !== 0) {
+        result.unshift(`${modHours}${VERBOSE ? ` hour${(0, text_1.s)(modHours)}` : 'h'}`);
     }
     const days = Math.floor(hours / 24);
-    if (days % 7 !== 0) {
-        result = `${days % 7}d${result}`;
+    const modDays = days % 7;
+    if (modDays !== 0) {
+        result.unshift(`${modDays}${VERBOSE ? ` day${(0, text_1.s)(modDays)}` : 'd'}`);
     }
     const weeks = Math.floor(days / 7);
     if (weeks !== 0) {
-        result = `${weeks}w${result}`;
+        result.unshift(`${weeks}${VERBOSE ? ` week${(0, text_1.s)(weeks)}` : 'w'}`);
     }
-    return result;
+    return VERBOSE ? (0, misc_1.naturalJoin)(result) : result.join('');
 }
 exports.getPreciseDurationString = getPreciseDurationString;
 /**
