@@ -107,7 +107,7 @@ describe('Time Utility tests', () => {
         expect(getNumberOfDaysSince(since)).equals(1);
         expect(getNumberOfDaysSince(since.getTime())).equals(1);
         const until = new Date();
-        until.setHours(since.getHours() + 49);
+        until.setHours(until.getHours() + 49);
         expect(getNumberOfDaysUntil(until)).equals(2);
         expect(getNumberOfDaysUntil(until.getTime())).equals(2);
     });

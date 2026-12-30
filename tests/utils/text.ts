@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { canonicalizeText, getPercentChangeString, getQuantityWithUnits, getUnambiguousQuantitiesWithUnits } from '../../src/utils/text';
+import { canonicalizeText, getPercentChangeString, getQuantityWithUnits, getUnambiguousQuantitiesWithUnits, rotateLetters } from '../../src/utils/text';
 
 describe('Text Utility tests', () => {
     it('canonicalizes text', () => {
@@ -58,5 +58,12 @@ describe('Text Utility tests', () => {
         expect(getPercentChangeString(1, 1)).equals('+0.0%');
         expect(getPercentChangeString(10, 30, 0)).equals('+200%');
         expect(getPercentChangeString(9, 6, 3)).equals('-33.333%');
+    });
+
+    it('can rotate characters', () => {
+        const input = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 123 abcdefghijklmnopqrstuvwxyz';
+        expect(rotateLetters(input, 0)).equals(input);
+        expect(rotateLetters(input, 1)).equals('BCDEFGHIJKLMNOPQRSTUVWXYZA 123 bcdefghijklmnopqrstuvwxyza');
+        expect(rotateLetters(input, 13)).equals('NOPQRSTUVWXYZABCDEFGHIJKLM 123 nopqrstuvwxyzabcdefghijklm');
     });
 });

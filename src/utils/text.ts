@@ -78,3 +78,22 @@ export function getPercentChangeString(before: number, after: number, fractionDi
 export function s(n: number): string {
     return n === 1 ? '' : 's';
 }
+
+export function rotateLetters(input: string, n: number): string {
+    return input.split('')
+        // Convert to char codes
+        .map(c => c.charCodeAt(0))
+        // Rotate characters
+        .map(c => {
+            if (c >= 97 && c <= 122) {
+                return (((c - 97) + n) % 26) + 97;
+            }
+            if (c >= 65 && c <= 90) {
+                return (((c - 65) + n) % 26) + 65;
+            }
+            return c;
+        })
+        // Convert back to characters
+        .map(c => String.fromCharCode(c))
+        .join('');
+}

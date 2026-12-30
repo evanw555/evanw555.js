@@ -34,4 +34,5 @@ export declare function getPercentChangeString(before: number, after: number, fr
  * @returns "s" if that number is anything but 1
  */
 export declare function s(n: number): string;
+export declare function rotateLetters(input: string, n: number): string;
 //# sourceMappingURL=text.d.ts.map

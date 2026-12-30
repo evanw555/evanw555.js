@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.s = exports.getPercentChangeString = exports.getUnambiguousQuantitiesWithUnits = exports.getQuantityWithUnits = exports.canonicalizeText = void 0;
+exports.rotateLetters = exports.s = exports.getPercentChangeString = exports.getUnambiguousQuantitiesWithUnits = exports.getQuantityWithUnits = exports.canonicalizeText = void 0;
 /**
  * Canonicalizes a string of text. For example `"Hello, World!""` becomes `"helloworld"`.
  * @returns The given text in lower-case with all non-alphanumeric characters removed
@@ -84,4 +84,23 @@ function s(n) {
     return n === 1 ? '' : 's';
 }
 exports.s = s;
+function rotateLetters(input, n) {
+    return input.split('')
+        // Convert to char codes
+        .map(c => c.charCodeAt(0))
+        // Rotate characters
+        .map(c => {
+        if (c >= 97 && c <= 122) {
+            return (((c - 97) + n) % 26) + 97;
+        }
+        if (c >= 65 && c <= 90) {
+            return (((c - 65) + n) % 26) + 65;
+        }
+        return c;
+    })
+        // Convert back to characters
+        .map(c => String.fromCharCode(c))
+        .join('');
+}
+exports.rotateLetters = rotateLetters;
 //# sourceMappingURL=text.js.map
