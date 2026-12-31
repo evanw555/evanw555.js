@@ -74,6 +74,10 @@ describe('Time Utility tests', () => {
         expect(getPreciseDurationString(604799999, { verbose: true })).equals('6 days, 23 hours, 59 minutes, and 59 seconds');
         expect(getPreciseDurationString(31449600000, { verbose: true })).equals('52 weeks');
         expect(getPreciseDurationString(31449601000, { verbose: true })).equals('52 weeks and 1 second');
+
+        // Test depth-limited duration strings
+        expect(getPreciseDurationString(234092349, { depth: 2 })).equals('2d17h');
+        expect(getPreciseDurationString(234092349, { verbose: true, depth: 2 })).equals('2 days and 17 hours');
     });
 
     it('can determine the time between two dates', () => {

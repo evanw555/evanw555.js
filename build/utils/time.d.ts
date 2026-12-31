@@ -161,6 +161,7 @@ export declare function getDurationString(milliseconds: number): string;
  */
 export declare function getPreciseDurationString(milliseconds: number, options?: {
     verbose?: boolean;
+    depth?: number;
 }): string;
 /**
  * Creates a human-readable representation of the given date compared to right now.

@@ -303,7 +303,7 @@ export function getDurationString(milliseconds: number) {
  * @param milliseconds the duration in milliseconds
  * @returns a string representing the precise time in a succint format (without ms)
  */
-export function getPreciseDurationString(milliseconds: number, options?: { verbose?: boolean }): string {
+export function getPreciseDurationString(milliseconds: number, options?: { verbose?: boolean, depth?: number }): string {
     const VERBOSE = options?.verbose ?? false;
 
     if (milliseconds < 1000) {
@@ -341,7 +341,9 @@ export function getPreciseDurationString(milliseconds: number, options?: { verbo
         result.unshift(`${weeks}${VERBOSE ? ` week${s(weeks)}` : 'w'}`);
     }
 
-    return VERBOSE ? naturalJoin(result) : result.join('');
+    const final = result.slice(0, options?.depth ?? result.length);
+
+    return VERBOSE ? naturalJoin(final) : final.join('');
 }
 
 /**
