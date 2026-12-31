@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.rotateLetters = exports.s = exports.getPercentChangeString = exports.getUnambiguousQuantitiesWithUnits = exports.getQuantityWithUnits = exports.canonicalizeText = void 0;
+exports.rotateLetters = exports.s = exports.getPercentChangeString = exports.getDelimitedQuantity = exports.getUnambiguousQuantitiesWithUnits = exports.getQuantityWithUnits = exports.canonicalizeText = void 0;
 /**
  * Canonicalizes a string of text. For example `"Hello, World!""` becomes `"helloworld"`.
  * @returns The given text in lower-case with all non-alphanumeric characters removed
@@ -62,6 +62,10 @@ function getUnambiguousQuantitiesWithUnits(quantities) {
     return result;
 }
 exports.getUnambiguousQuantitiesWithUnits = getUnambiguousQuantitiesWithUnits;
+function getDelimitedQuantity(quantity) {
+    return quantity.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+exports.getDelimitedQuantity = getDelimitedQuantity;
 /**
  * Given two numbers, return a formatted string representing the percentage change from the first to the second.
  * @param before The first number

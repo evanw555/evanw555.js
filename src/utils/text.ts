@@ -57,6 +57,10 @@ export function getUnambiguousQuantitiesWithUnits(quantities: number[]): string[
     return result;
 }
 
+export function getDelimitedQuantity(quantity: number): string {
+    return quantity.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
 /**
  * Given two numbers, return a formatted string representing the percentage change from the first to the second.
  * @param before The first number

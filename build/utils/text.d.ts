@@ -19,6 +19,7 @@ export declare function getQuantityWithUnits(quantity: number, fractionDigits?: 
  * @returns A string representing the abbreviated quantity
  */
 export declare function getUnambiguousQuantitiesWithUnits(quantities: number[]): string[];
+export declare function getDelimitedQuantity(quantity: number): string;
 /**
  * Given two numbers, return a formatted string representing the percentage change from the first to the second.
  * @param before The first number

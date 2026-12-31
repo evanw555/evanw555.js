@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { canonicalizeText, getPercentChangeString, getQuantityWithUnits, getUnambiguousQuantitiesWithUnits, rotateLetters } from '../../src/utils/text';
+import { canonicalizeText, getDelimitedQuantity, getPercentChangeString, getQuantityWithUnits, getUnambiguousQuantitiesWithUnits, rotateLetters } from '../../src/utils/text';
 
 describe('Text Utility tests', () => {
     it('canonicalizes text', () => {
@@ -51,6 +51,20 @@ describe('Text Utility tests', () => {
         // Handle independent amiguity resolutions
         expect(getUnambiguousQuantitiesWithUnits([7111,8546,8530,9011,88_899,2_123_000,2_124_900,77_011_000]).join(',')).equals('7.1k,8.55k,8.53k,9.0k,88.9k,2.123m,2.125m,77.0m');
     });
+
+    it('can format comma-delimited quantities', () => {
+        expect(getDelimitedQuantity(1)).equals('1');
+        expect(getDelimitedQuantity(10)).equals('10');
+        expect(getDelimitedQuantity(100)).equals('100');
+        expect(getDelimitedQuantity(1000)).equals('1,000');
+        expect(getDelimitedQuantity(10000)).equals('10,000');
+        expect(getDelimitedQuantity(100000)).equals('100,000');
+        expect(getDelimitedQuantity(1000000)).equals('1,000,000');
+        expect(getDelimitedQuantity(1000000.5)).equals('1,000,000.5');
+        expect(getDelimitedQuantity(1000000.25)).equals('1,000,000.25');
+        expect(getDelimitedQuantity(1000000.125)).equals('1,000,000.125');
+        expect(getDelimitedQuantity(0.125)).equals('0.125');
+    })
 
     it('formats percentage change strings', () => {
         expect(getPercentChangeString(10, 15)).equals('+50.0%');
